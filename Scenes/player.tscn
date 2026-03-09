@@ -8,6 +8,14 @@
 [ext_resource type="Texture2D" uid="uid://c4au2qmsinnw3" path="res://Assets/Main Characters/Virtual Guy/Jump (32x32).png" id="3_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://m2sc0hg2rkj" path="res://Assets/Main Characters/Virtual Guy/Run (32x32).png" id="4_3smsa"]
 [ext_resource type="Texture2D" uid="uid://cypqw80dx07j7" path="res://Assets/Main Characters/Virtual Guy/Wall Jump (32x32).png" id="8_8erm5"]
+[ext_resource type="Script" uid="uid://cx0bkqv4j5exp" path="res://Scripts/state_machine.gd" id="9_f1ek2"]
+[ext_resource type="Script" uid="uid://co1wxvujn7k5n" path="res://PlayerFSM/states/player_idle.gd" id="10_tx1dd"]
+[ext_resource type="Script" uid="uid://vnryxsc3o2u0" path="res://PlayerFSM/states/player_run.gd" id="11_ukyrk"]
+[ext_resource type="Script" uid="uid://dyghi8y4luyig" path="res://PlayerFSM/states/playe_jump.gd" id="12_7dp3o"]
+[ext_resource type="Script" uid="uid://ckvx5lh156qva" path="res://PlayerFSM/states/player_fall.gd" id="13_h4iuc"]
+[ext_resource type="Script" uid="uid://cy52f156407i3" path="res://PlayerFSM/states/double_jumping.gd" id="14_7dp3o"]
+[ext_resource type="Script" uid="uid://2k4aux70jugw" path="res://Scenes/wall_sliding.gd" id="15_h4iuc"]
+[ext_resource type="Script" uid="uid://c3b8oh4tqcbp7" path="res://Scenes/wall_jumping.gd" id="16_fd4e3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8erm5"]
 atlas = ExtResource("2_3smsa")
@@ -347,16 +355,15 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pt8lm"]
 size = Vector2(22, 24)
 
-[sub_resource type="GDScript" id="GDScript_8erm5"]
-script/source = "extends Node
-"
-
 [node name="Player" type="CharacterBody2D" unique_id=2006020654]
 script = ExtResource("1_fkybt")
+jump_strength = 1100.0
+wall_jump_strength = 800.0
+wall_push_force = 200.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=247900954]
 sprite_frames = SubResource("SpriteFrames_wqo64")
-animation = &"wall_slide"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=359122319]
@@ -364,4 +371,27 @@ position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_pt8lm")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1149488028]
-script = SubResource("GDScript_8erm5")
+script = ExtResource("9_f1ek2")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=96780126]
+script = ExtResource("10_tx1dd")
+
+[node name="Running" type="Node" parent="StateMachine" unique_id=622852318]
+script = ExtResource("11_ukyrk")
+
+[node name="Jumping" type="Node" parent="StateMachine" unique_id=2059902215]
+script = ExtResource("12_7dp3o")
+
+[node name="Falling" type="Node" parent="StateMachine" unique_id=1328070387]
+script = ExtResource("13_h4iuc")
+
+[node name="DoubleJumping" type="Node" parent="StateMachine" unique_id=758617191]
+script = ExtResource("14_7dp3o")
+
+[node name="WallSliding" type="Node" parent="StateMachine" unique_id=670369535]
+script = ExtResource("15_h4iuc")
+metadata/_custom_type_script = "uid://dohrc4x0kvqjp"
+
+[node name="WallJumping" type="Node" parent="StateMachine" unique_id=159907296]
+script = ExtResource("16_fd4e3")
+metadata/_custom_type_script = "uid://dohrc4x0kvqjp"
