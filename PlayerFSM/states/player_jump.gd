@@ -9,7 +9,6 @@ func enter(_previous_state_path: String, _data := {}) -> void:
 	
 func handle_input(_event: InputEvent) -> void:
 	if player.jump_count < 2:
-		print(player.jump_count)
 		if Input.is_action_just_pressed("up"):
 			finished.emit(DOUBLE_JUMPING)
 		

@@ -2,7 +2,6 @@
 class_name Player extends CharacterBody2D
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-var active_state := PlayerIdle.new()
 
 @export var speed := 500.0
 @export var gravity := 4000.0

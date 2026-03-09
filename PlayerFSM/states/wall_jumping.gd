@@ -4,7 +4,7 @@ class_name WallJumping extends PlayerState
 
 func enter(_previous_state_path: String, _data := {}) -> void:
 	
-	player.velocity.x = player.wall_push_force
+	player.velocity.x = -player.wall_push_force
 	player.velocity.y = -player.wall_jump_strength
 	player.animated_sprite_2d.play("jump")
 
